@@ -37,7 +37,6 @@ I’m sharing my progress here to track my growth, practice version control, and
 ## 🏅 Certificate
 
 I’ve successfully completed a **C++ Programming Course**, and I’m continuing to improve through hands-on practice and projects.  
-👉 [View Certificate](./CERTIFICATE_OF_C++.pdf)
 [![Download Certificate](https://img.shields.io/badge/View%20Certificate-PDF-red?style=for-the-badge&logo=adobeacrobatreader)](./CERTIFICATE_OF_C++.pdf)
 
 
