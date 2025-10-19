@@ -1,5 +1,48 @@
 #include "main.h"
 
+#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+ void market2(){
+    app2 app2;
+    
+    vector<string> tokens;
+    string s = "2020/03/17 17:01:24.884492,ETH/BTC,bid,0.02187308,7.44564869";
+    tokens =  app2.tokenise(s,',');
+    for(string& t : tokens){
+        cout << t << endl;
+    }
+ }
+vector<string> app2::tokenise(string csvline, char separator)
+{
+    vector<string> tokens;
+    signed int start, end;
+    string token;
+    start = csvline.find_first_not_of(separator, 0);
+
+    do
+    {
+        //    end = next 'separator' after start
+        end = csvline.find_first_of(separator, start);
+        if (start == csvline.length() || start == end)
+        {
+            break;
+        }
+        if (end > 0)
+        {
+            token = csvline.substr(start, end - start);
+        }
+        else
+        {
+            token = csvline.substr(start, csvline.length() - start);
+        }
+        tokens.push_back(token);
+        start = end + 1;
+    } while (end > 0);
+    return tokens;
+};
+
 
 int menu1::init(int &offer ,  int &bid){
 while (true)
@@ -13,17 +56,17 @@ while (true)
 
 };
 void menu1::market(){
-    vector<order> orders;
-    orders.push_back(order(4110,2000,"bitcoin","pkr" , orderbooktype::ask));
-    orders.push_back(order(5000,2000,"vita coin","pkr" , orderbooktype::bid));
-    orders.push_back(order(1000,2000,"meta coin","pkr" , orderbooktype::ask));
-    // string demand = to_string(order::ordertype); 
-    for (order& num : orders){
-       cout << "the price of " << num.products <<  " is " << num.price  << endl;
-       cout << "the amount of " << num.products <<  " is " << num.amount  << endl;
-       cout << "the demand  of " << num.products <<  " is in" << num.ordercurrency  << endl;
-       cout << "===================================================================" << endl;
-    }
+    // vector<order> orders;
+    // orders.push_back(order(4110,2000,"bitcoin","pkr" , orderbooktype::ask));
+    // orders.push_back(order(5000,2000,"vita coin","pkr" , orderbooktype::bid));
+    // orders.push_back(order(1000,2000,"meta coin","pkr" , orderbooktype::ask));
+    // // string demand = to_string(order::ordertype); 
+    // for (order& num : orders){
+    //    cout << "the price of " << num.products <<  " is " << num.price  << endl;
+    //    cout << "the amount of " << num.products <<  " is " << num.amount  << endl;
+    //    cout << "the demand  of " << num.products <<  " is in" << num.ordercurrency  << endl;
+    //    cout << "===================================================================" << endl;
+    // }
 }
 void menu1::menu(){
     cout << "TRADING PLATFORM" << endl;
@@ -48,7 +91,7 @@ void menu1::control(int useroption , int &offer , int &bid){
         cout << "FOR HELP SEE OUR HELPLINE NUMBER AND VISIT OUR WEBSITE" << endl;
     }
     else if(useroption == 2){
-        market();
+        market2();
     }
     else if(useroption == 3){
         cout << "YOUR OFFER " << endl;

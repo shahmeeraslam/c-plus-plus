@@ -6,7 +6,6 @@ using namespace std;
 
 
 int main(){
-    
     int offer = 0;
     int bid = 0; 
     menu1 app;
